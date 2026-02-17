@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Preferences</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4 text-center">Email Preferences</h2>
+
+        <form action="https://www.w3schools.com/action_page.php" method="POST">
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="critical_alerts" id="critical_alerts">
+                <label class="form-check-label" for="critical_alerts">
+                    Critical alerts and notifications about your tax return
+                </label>
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="special_offers" id="special_offers">
+                <label class="form-check-label" for="special_offers">
+                    Information about special offers for tax services
+                </label>
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="irs_updates" id="irs_updates">
+                <label class="form-check-label" for="irs_updates">
+                    Receive notifications of IRS changes and deadlines
+                </label>
+            </div>
+
+            <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" name="newsletter" id="newsletter">
+                <label class="form-check-label" for="newsletter">
+                    Learn from a monthly tax newsletter with tax news and tips
+                </label>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="button" class="btn btn-secondary" onclick="toggleAll()">Select/Deselect All</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+function toggleAll() {
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+
+    checkboxes.forEach(cb => {
+        cb.checked = !allChecked;
+    });
+}
+</script>
+
+</body>
+</html>
